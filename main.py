@@ -12,35 +12,40 @@ product_list = [
 best_buy = store.Store(product_list)
 
 
-def start(best_buy):
+def start(store_instance):
     while True:
-        print("\nWelcome to Best Buy!")
-        print()
+        print("Welcome to Best Buy!")
+        print(30 * "-")
         print("1. List all products in store")
         print("2. Show total amount in store")
         print("3. Make an order")
         print("4. Quit")
-        print(30 * "-")
 
+        print()
         choice = input("Please choose an option: ")
+        print()
 
         if choice == "1":
-            products_in_store = best_buy.get_all_products()
+            products_in_store = store_instance.get_all_products()
 
             for product in products_in_store:
                 product.show()
 
+            print()
+
         elif choice == "2":
-            total_quantity = best_buy.get_total_quantity()
+            total_quantity = store_instance.get_total_quantity()
             print(f"Total of {total_quantity} items in store")
+            print()
 
         elif choice == "3":
-            active_products = best_buy.get_all_products()
+            active_products = store_instance.get_all_products()
 
             for index, product in enumerate(active_products, start=1):
                 print(f"{index}. ", end="")
                 product.show()
 
+            print()
             shopping_list = []
 
             while True:
@@ -56,7 +61,7 @@ def start(best_buy):
                     product_index = int(product_number) - 1
 
                     if product_index < 0 or product_index >= len(active_products):
-                        print("Invalid product number.")
+                        print("Invalid product number.\n")
                         continue
 
                     quantity = int(input("What amount do you want? "))
@@ -65,22 +70,24 @@ def start(best_buy):
                         (active_products[product_index], quantity)
                     )
 
+                    print()
+
                 except ValueError:
-                    print("Please enter a valid number.")
+                    print("Please enter a valid number.\n")
 
             if shopping_list:
                 try:
-                    total_price = best_buy.order(shopping_list)
-                    print(f"Order made! Total payment: ${total_price}")
+                    total_price = store_instance.order(shopping_list)
+                    print(f"Order made! Total payment: ${total_price}\n")
                 except ValueError as error:
-                    print(f"Order failed: {error}")
+                    print(f"Order failed: {error}\n")
 
         elif choice == "4":
-            print("Bye!")
+            print("Bye!\n")
             break
 
         else:
-            print("Invalid choice. Please try again.")
+            print("Invalid choice. Please try again.\n")
 
 
 if __name__ == "__main__":

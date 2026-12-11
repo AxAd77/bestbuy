@@ -78,6 +78,7 @@ def start(store_instance):
             if shopping_list:
                 try:
                     total_price = store_instance.order(shopping_list)
+                    print(30 * "-")
                     print(f"Order made! Total payment: ${total_price}\n")
                 except ValueError as error:
                     print(f"Order failed: {error}\n")

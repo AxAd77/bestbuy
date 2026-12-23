@@ -1,6 +1,7 @@
 import pytest
 
 from products import Product
+from store import Store
 
 
 def test_product_initialization():
@@ -59,3 +60,43 @@ def test_set_quantity_deactivates_product_when_empty():
 
     assert product.quantity == 0
     assert product.is_active() is False
+
+
+def test_order_with_valid_products():
+    """Test that an order with valid products is completed."""
+
+    product1 = Product("MacBook", 1000, 5)
+    product2 = Product("Mouse", 50, 10)
+    store = Store([product1, product2])
+
+    total_price = store.order([(product1, 2), (product2, 3)])
+
+    assert total_price == 2150
+    assert product1.get_quantity() == 3
+    assert product2.get_quantity() == 7
+
+
+def test_order_is_atomic_when_product_is_invalid():
+    """Test that stock remains unchanged if an order is invalid."""
+
+    product1 = Product("MacBook", 1000, 5)
+    product2 = Product("Mouse", 50, 2)
+    store = Store([product1, product2])
+
+    with pytest.raises(ValueError):
+        store.order([(product1, 2), (product2, 5)])
+
+    assert product1.get_quantity() == 5
+    assert product2.get_quantity() == 2
+
+
+def test_order_validates_combined_quantity():
+    """Test that repeated products are validated using their combined quantity."""
+
+    product = Product("MacBook", 1000, 5)
+    store = Store([product])
+
+    with pytest.raises(ValueError):
+        store.order([(product, 3), (product, 3)])
+
+    assert product.get_quantity() == 5

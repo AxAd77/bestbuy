@@ -64,15 +64,22 @@ class Product:
         )
         print(product_info)
 
-    def buy(self, quantity):
-        """Purchase the specified quantity and return the total price."""
+    def validate_purchase(self, quantity):
+        """Validate a purchase without changing the product stock."""
 
         if not self.active:
             raise ValueError("Product is not active.")
+        if isinstance(quantity, bool) or not isinstance(quantity, int):
+            raise TypeError("Purchase quantity must be an integer.")
         if quantity <= 0:
             raise ValueError("Purchase quantity must be positive.")
         if quantity > self.quantity:
             raise ValueError("Not enough products in stock.")
+
+    def buy(self, quantity):
+        """Purchase the specified quantity and return the total price."""
+
+        self.validate_purchase(quantity)
 
         total_price = self.price * quantity
         self.set_quantity(self.quantity - quantity)

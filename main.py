@@ -5,6 +5,8 @@ SEPARATOR_WIDTH = 30
 
 
 def list_products(store_instance):
+    """Display all active products in the store."""
+
     products_in_store = store_instance.get_all_products()
 
     for product in products_in_store:
@@ -14,12 +16,16 @@ def list_products(store_instance):
 
 
 def show_total(store_instance):
+    """Display the total quantity of active products."""
+
     total_quantity = store_instance.get_total_quantity()
     print(f"Total of {total_quantity} items in store")
     print()
 
 
 def make_order(store_instance):
+    """Collect customer input and process an order."""
+
     active_products = store_instance.get_all_products()
 
     for index, product in enumerate(active_products, start=1):
@@ -68,6 +74,8 @@ def make_order(store_instance):
 
 
 def start(store_instance):
+    """Run the main menu and handle user selections."""
+
     while True:
         print("Welcome to Best Buy!")
         print(SEPARATOR_WIDTH * "-")
@@ -98,7 +106,8 @@ def start(store_instance):
 
 
 def main():
-    # Setup initial stock of inventory
+    """Initialize the store inventory and start the application."""
+
     product_list = [
         products.Product("MacBook Air M2", price=1450, quantity=100),
         products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),

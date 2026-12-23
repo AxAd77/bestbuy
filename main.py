@@ -1,7 +1,9 @@
 import products
 import store
 
-SEPARATOR_WIDTH = 30
+MENU_SEPARATOR_WIDTH = 10
+SHORT_SEPARATOR_WIDTH = 6
+ORDER_SEPARATOR_WIDTH = 30
 
 
 def list_products(store_instance):
@@ -12,6 +14,7 @@ def list_products(store_instance):
     for product in products_in_store:
         product.show()
 
+    print(SHORT_SEPARATOR_WIDTH * "-")
     print()
 
 
@@ -31,13 +34,13 @@ def make_order(store_instance):
     for index, product in enumerate(active_products, start=1):
         print(f"{index}. ", end="")
         product.show()
-
+    print(SHORT_SEPARATOR_WIDTH * "-")
     print()
     shopping_list = []
 
     while True:
         product_number = input(
-            "Which product # do you want to order? " "(Press Enter to finish): "
+            "Which product # do you want to order? (Press Enter to finish): "
         )
 
         if product_number == "":
@@ -53,7 +56,7 @@ def make_order(store_instance):
             quantity = int(input("What amount do you want? "))
 
             shopping_list.append((active_products[product_index], quantity))
-
+            print("Product added to list!")
             print()
 
         except ValueError:
@@ -62,9 +65,10 @@ def make_order(store_instance):
     if shopping_list:
         try:
             total_price = store_instance.order(shopping_list)
-            print(SEPARATOR_WIDTH * "*")
+            print(ORDER_SEPARATOR_WIDTH * "*")
             print(f"Order made! Total payment: ${total_price}")
-            print(SEPARATOR_WIDTH * "*")
+            print(ORDER_SEPARATOR_WIDTH * "*")
+            print()
 
         except ValueError as error:
             print(
@@ -76,17 +80,18 @@ def make_order(store_instance):
 def start(store_instance):
     """Run the main menu and handle user selections."""
 
+    print()
+
     while True:
-        print("Welcome to Best Buy!")
-        print(SEPARATOR_WIDTH * "-")
+        print("   Store Menu")
+        print("   " + MENU_SEPARATOR_WIDTH * "-")
         print("1. List all products in store")
         print("2. Show total amount in store")
         print("3. Make an order")
         print("4. Quit")
 
-        print()
-        choice = input("Please choose an option: ")
-        print()
+        choice = input("Please choose a number: ")
+        print(SHORT_SEPARATOR_WIDTH * "-")
 
         if choice == "1":
             list_products(store_instance)
@@ -109,9 +114,9 @@ def main():
     """Initialize the store inventory and start the application."""
 
     product_list = [
-        products.Product("MacBook Air M2", price=1450, quantity=100),
-        products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),
-        products.Product("Google Pixel 7", price=500, quantity=250),
+        products.Product("1. MacBook Air M2", price=1450, quantity=100),
+        products.Product("2. Bose QuietComfort Earbuds", price=250, quantity=500),
+        products.Product("3. Google Pixel 7", price=500, quantity=250),
     ]
 
     best_buy = store.Store(product_list)

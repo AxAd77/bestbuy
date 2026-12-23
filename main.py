@@ -2,6 +2,65 @@ import products
 import store
 
 
+def list_products(store_instance):
+    products_in_store = store_instance.get_all_products()
+
+    for product in products_in_store:
+        product.show()
+
+    print()
+
+
+def show_total(store_instance):
+    total_quantity = store_instance.get_total_quantity()
+    print(f"Total of {total_quantity} items in store")
+    print()
+
+
+def make_order(store_instance):
+    active_products = store_instance.get_all_products()
+
+    for index, product in enumerate(active_products, start=1):
+        print(f"{index}. ", end="")
+        product.show()
+
+    print()
+    shopping_list = []
+
+    while True:
+        product_number = input(
+            "Which product # do you want to order? " "(Enter 0 to finish): "
+        )
+
+        if product_number == "0":
+            break
+
+        try:
+            product_index = int(product_number) - 1
+
+            if product_index < 0 or product_index >= len(active_products):
+                print("Invalid product number.\n")
+                continue
+
+            quantity = int(input("What amount do you want? "))
+
+            shopping_list.append((active_products[product_index], quantity))
+
+            print()
+
+        except ValueError:
+            print("Please enter a valid number.\n")
+
+    if shopping_list:
+        try:
+            total_price = store_instance.order(shopping_list)
+            print(30 * "*")
+            print(f"Order made! Total payment: ${total_price}")
+            print(30 * "*")
+        except ValueError as error:
+            print(f"Order failed: {error}\n")
+
+
 def start(store_instance):
     while True:
         print("Welcome to Best Buy!")
@@ -16,63 +75,13 @@ def start(store_instance):
         print()
 
         if choice == "1":
-            products_in_store = store_instance.get_all_products()
-
-            for product in products_in_store:
-                product.show()
-
-            print()
+            list_products(store_instance)
 
         elif choice == "2":
-            total_quantity = store_instance.get_total_quantity()
-            print(f"Total of {total_quantity} items in store")
-            print()
+            show_total(store_instance)
 
         elif choice == "3":
-            active_products = store_instance.get_all_products()
-
-            for index, product in enumerate(active_products, start=1):
-                print(f"{index}. ", end="")
-                product.show()
-
-            print()
-            shopping_list = []
-
-            while True:
-                product_number = input(
-                    "Which product # do you want to order? "
-                    "(Enter 0 to finish): "
-                )
-
-                if product_number == "0":
-                    break
-
-                try:
-                    product_index = int(product_number) - 1
-
-                    if product_index < 0 or product_index >= len(active_products):
-                        print("Invalid product number.\n")
-                        continue
-
-                    quantity = int(input("What amount do you want? "))
-
-                    shopping_list.append(
-                        (active_products[product_index], quantity)
-                    )
-
-                    print()
-
-                except ValueError:
-                    print("Please enter a valid number.\n")
-
-            if shopping_list:
-                try:
-                    total_price = store_instance.order(shopping_list)
-                    print(30 * "*")
-                    print(f"Order made! Total payment: ${total_price}")
-                    print(30 * "*")
-                except ValueError as error:
-                    print(f"Order failed: {error}\n")
+            make_order(store_instance)
 
         elif choice == "4":
             print("Bye!\n")

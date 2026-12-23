@@ -59,7 +59,10 @@ class Product:
     def show(self):
         """Display the product information."""
 
-        print(f"{self.name}, Price: {self.price}, " f"Quantity: {self.quantity}")
+        product_info = (
+            f"{self.name}, Price: {self.price}, " f"Quantity: {self.quantity}"
+        )
+        print(product_info)
 
     def buy(self, quantity):
         """Purchase the specified quantity and return the total price."""

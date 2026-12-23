@@ -1,10 +1,11 @@
 class Store:
+    """Manage the products available in a store."""
 
     def __init__(self, products=None):
         if products is None:
             products = []
 
-        self.products = products
+        self.products = list(products)
 
     def add_product(self, product):
         self.products.append(product)

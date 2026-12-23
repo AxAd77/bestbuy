@@ -31,10 +31,10 @@ def make_order(store_instance):
 
     while True:
         product_number = input(
-            "Which product # do you want to order? " "(Enter 0 to finish): "
+            "Which product # do you want to order? " "(Press Enter to finish): "
         )
 
-        if product_number == "0":
+        if product_number == "":
             break
 
         try:

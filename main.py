@@ -1,6 +1,8 @@
 import products
 import store
 
+SEPARATOR_WIDTH = 30
+
 
 def list_products(store_instance):
     products_in_store = store_instance.get_all_products()
@@ -54,9 +56,9 @@ def make_order(store_instance):
     if shopping_list:
         try:
             total_price = store_instance.order(shopping_list)
-            print(30 * "*")
+            print(SEPARATOR_WIDTH * "*")
             print(f"Order made! Total payment: ${total_price}")
-            print(30 * "*")
+            print(SEPARATOR_WIDTH * "*")
         except ValueError as error:
             print(f"Order failed: {error}\n")
 
@@ -64,7 +66,7 @@ def make_order(store_instance):
 def start(store_instance):
     while True:
         print("Welcome to Best Buy!")
-        print(30 * "-")
+        print(SEPARATOR_WIDTH * "-")
         print("1. List all products in store")
         print("2. Show total amount in store")
         print("3. Make an order")

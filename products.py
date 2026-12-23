@@ -4,14 +4,20 @@ class Product:
     def __init__(self, name, price, quantity):
         """Initialize a product with its name, price, and quantity."""
 
-        if not name:
+        if not isinstance(name, str) or not name.strip():
             raise ValueError("Product name cannot be empty.")
+
+        if isinstance(price, bool) or not isinstance(price, (int, float)):
+            raise TypeError("Price must be a number.")
         if price < 0:
             raise ValueError("Price cannot be negative.")
+
+        if isinstance(quantity, bool) or not isinstance(quantity, int):
+            raise TypeError("Quantity must be an integer.")
         if quantity < 0:
             raise ValueError("Quantity cannot be negative.")
 
-        self.name = name
+        self.name = name.strip()
         self.price = price
         self.quantity = quantity
         self.active = True

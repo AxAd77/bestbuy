@@ -36,3 +36,26 @@ def test_product_rejects_invalid_quantity(quantity):
 
     with pytest.raises((ValueError, TypeError)):
         Product("MacBook Air", 19.99, quantity)
+
+
+@pytest.mark.parametrize("quantity", [-1, 10.5, "10", True])
+def test_set_quantity_rejects_invalid_quantity(quantity):
+    """Test that invalid quantities are rejected."""
+
+    product = Product("MacBook Air", 19.99, 10)
+
+    with pytest.raises((ValueError, TypeError)):
+        product.set_quantity(quantity)
+
+    assert product.quantity == 10
+
+
+def test_set_quantity_deactivates_product_when_empty():
+    """Test that setting quantity to zero deactivates the product."""
+
+    product = Product("MacBook Air", 19.99, 10)
+
+    product.set_quantity(0)
+
+    assert product.quantity == 0
+    assert product.is_active() is False

@@ -30,6 +30,9 @@ class Product:
     def set_quantity(self, quantity):
         """Update the product quantity and deactivate it if empty."""
 
+        if isinstance(quantity, bool) or not isinstance(quantity, int):
+            raise TypeError("Quantity must be an integer.")
+
         if quantity < 0:
             raise ValueError("Quantity cannot be negative.")
 

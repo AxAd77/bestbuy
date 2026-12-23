@@ -59,8 +59,12 @@ def make_order(store_instance):
             print(SEPARATOR_WIDTH * "*")
             print(f"Order made! Total payment: ${total_price}")
             print(SEPARATOR_WIDTH * "*")
+
         except ValueError as error:
-            print(f"Order failed: {error}\n")
+            print(
+                f"Order could not be completed. "
+                f"Previous items may already have been purchased. Error: {error}\n"
+            )
 
 
 def start(store_instance):

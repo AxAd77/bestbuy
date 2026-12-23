@@ -1,6 +1,9 @@
 class Product:
+    """Represent a product available for purchase."""
 
     def __init__(self, name, price, quantity):
+        """Initialize a product with its name, price, and quantity."""
+
         if not name:
             raise ValueError("Product name cannot be empty.")
         if price < 0:
@@ -14,9 +17,13 @@ class Product:
         self.active = True
 
     def get_quantity(self):
+        """Return the current product quantity."""
+
         return self.quantity
 
     def set_quantity(self, quantity):
+        """Update the product quantity and deactivate it if empty."""
+
         if quantity < 0:
             raise ValueError("Quantity cannot be negative.")
 
@@ -26,21 +33,28 @@ class Product:
             self.deactivate()
 
     def is_active(self):
+        """Return whether the product is active."""
+
         return self.active
 
     def activate(self):
+        """Activate the product."""
+
         self.active = True
 
     def deactivate(self):
+        """Deactivate the product."""
+
         self.active = False
 
     def show(self):
-        print(
-            f"{self.name}, Price: {self.price}, "
-            f"Quantity: {self.quantity}"
-        )
+        """Display the product information."""
+
+        print(f"{self.name}, Price: {self.price}, " f"Quantity: {self.quantity}")
 
     def buy(self, quantity):
+        """Purchase the specified quantity and return the total price."""
+
         if not self.active:
             raise ValueError("Product is not active.")
         if quantity <= 0:
